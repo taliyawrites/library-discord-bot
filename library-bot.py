@@ -3126,8 +3126,8 @@ async def choose_good_girl():
         winners = random.sample(options, 10)
         global cum_permission_ids
         cum_permission_ids  = [user.id for user in winners]
-        # if datetime.datetime.now().month == 12 and datetime.datetime.now().day == 25:
-        #     cum_permission_ids.insert(0,1336919243735826533)
+        if datetime.datetime.now().month == 12 and datetime.datetime.now().day == 25:
+            cum_permission_ids.insert(0,1336919243735826533)
         permissions_string = "daily permissions assigned to: "
         for winner in winners:
             permissions_string += winner.display_name + ", "

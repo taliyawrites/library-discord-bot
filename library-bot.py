@@ -727,6 +727,7 @@ async def setup_hook():
     gull_counter = int(read_from_file(GULL_FILENAME)[-1])
     edge_counter = 0
     cum_permission_ids = [int(value) for value in read_from_file(RECORD_FILENAME)]
+    print(cum_permission_ids)
     currentdaily = read_from_file(AUDIOS_FILENAME)[-1]
     daily_audio = list(filter(lambda a: a.name() == currentdaily, audio_choices))[0]
     with open(REQUESTS_FILENAME, "r") as read_file:

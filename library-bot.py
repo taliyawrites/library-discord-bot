@@ -727,7 +727,6 @@ async def setup_hook():
     gull_counter = int(read_from_file(GULL_FILENAME)[-1])
     edge_counter = 0
     cum_permission_ids = [int(value) for value in read_from_file(RECORD_FILENAME)]
-    print(cum_permission_ids)
     currentdaily = read_from_file(AUDIOS_FILENAME)[-1]
     daily_audio = list(filter(lambda a: a.name() == currentdaily, audio_choices))[0]
     with open(REQUESTS_FILENAME, "r") as read_file:
@@ -2263,7 +2262,7 @@ async def addaudio(interaction, url : str, title : str, tags : str, description 
         corrected_tags += " [further tags needed]"
 
     table = airtable_api.table('apprrNWlCwDHYj4wW', 'tblqwSpe5CdMuWHW6')
-    record = table.create({"Title": title, "Tags": corrected_tags, "Audio Post Link": url,"Description": description,"Scriptwriter": scriptwriter,"Date": "2026-" + date, "Duration": duration_string(duration), "Series Name": series, "Public/Patreon": exclusive, "Recurring Characters": character, "Audience" : gender, "Direct Soundgasm Link" : link})
+    record = table.create({"Title": title, "Tags": corrected_tags, "Audio Post Link": url,"Description": description,"Scriptwriter": scriptwriter,"Date": "2027-" + date, "Duration": duration_string(duration), "Series Name": series, "Public/Patreon": exclusive, "Recurring Characters": character, "Audience" : gender, "Direct Soundgasm Link" : link})
     if subreddit != "":
         table.update(record['id'], {"Subreddit" : subreddit})
 
